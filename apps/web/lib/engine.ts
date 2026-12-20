@@ -67,6 +67,7 @@ export async function fitCanvas(src: HTMLCanvasElement, r: Rect, ow: number, oh:
     if (blob.type !== MIME[fmt]) throw new Error(`This browser cannot encode ${fmt.toUpperCase()}. Choose JPG.`);
     attempts++;
     o.onAttempt?.(blob.size, attempts);
+    await new Promise((r) => setTimeout(r, 0));
     const c: Cand = { blob, w: B.width, h: B.height, q };
     if (!st.smallest || blob.size < st.smallest.blob.size) st.smallest = c;
     if (T > 0) {

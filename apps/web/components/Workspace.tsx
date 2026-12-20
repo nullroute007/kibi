@@ -384,7 +384,7 @@ export function Workspace({ initialMode, initialKB, heading, children }: { initi
             <div className="file-row">
               {origUrl && !multi ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img className="thumb" src={origUrl} alt="" />
+                <img className="thumb" src={origUrl} alt="" decoding="async" />
               ) : (
                 <span className="pdf-badge">{multi ? files.length : file && isPdfFile(file) ? 'PDF' : ext}</span>
               )}

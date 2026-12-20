@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import Link from 'next/link';
-import { Fraunces, Inter, Geist_Mono } from 'next/font/google';
+import { Fraunces, Inter, Geist_Mono, Noto_Nastaliq_Urdu } from 'next/font/google';
 import { Intro } from '../components/Intro';
 import { SITE_URL } from '../lib/site';
 import './globals.css';
@@ -8,6 +8,7 @@ import './globals.css';
 const fraunces = Fraunces({ subsets: ['latin'], weight: ['500'], variable: '--font-display', display: 'swap' });
 const inter = Inter({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-ui', display: 'swap' });
 const geistMono = Geist_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-mono', display: 'swap' });
+const urdu = Noto_Nastaliq_Urdu({ subsets: ['arabic'], weight: ['400', '500'], variable: '--font-urdu', display: 'swap', preload: false });
 
 const DESC =
   'Compress images and PDFs to an exact size like 20, 50, 100 or 200 KB. Resize photos, make passport and Pakistan form photos (PPSC, FPSC, NTS, NADRA), edit PDF. Free, private, no upload.';
@@ -41,15 +42,12 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: '#FFFFFF', width: 'device-width', initialScale: 1 };
 
-const INIT = `(function(){try{var p=localStorage.getItem('kibi-theme');document.documentElement.setAttribute('data-theme',p==='dark'?'dark':'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}try{if(sessionStorage.getItem('kibi-intro'))document.documentElement.setAttribute('data-intro-seen','1')}catch(e){}})();`;
+const INIT = `(function(){var d=document.documentElement;try{var p=localStorage.getItem('kibi-theme');d.setAttribute('data-theme',p==='dark'?'dark':'light')}catch(e){d.setAttribute('data-theme','light')}try{var hc=navigator.hardwareConcurrency||8,dm=navigator.deviceMemory||8,l=localStorage.getItem('kibi-lite'),q=location.search.indexOf('lite=1')>-1;if(q||l==='1'||(l===null&&(hc<=4||dm<=4)))d.setAttribute('data-perf','low')}catch(e){}try{if(sessionStorage.getItem('kibi-intro'))d.setAttribute('data-intro-seen','1')}catch(e){}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning data-theme="light" className={`${fraunces.variable} ${inter.variable} ${geistMono.variable}`}>
+    <html lang="en" suppressHydrationWarning data-theme="light" className={`${fraunces.variable} ${inter.variable} ${geistMono.variable} ${urdu.variable}`}>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500&display=swap" />
         <script dangerouslySetInnerHTML={{ __html: INIT }} />
       </head>
       <body>

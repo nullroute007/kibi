@@ -8,9 +8,9 @@ export function Compare({ before, after, beforeLabel, afterLabel }: Props) {
   return (
     <div className="cmp" dir="ltr">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={before} alt="" />
+      <img src={before} alt="" decoding="async" />
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={after} alt="" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }} />
+      <img src={after} alt="" decoding="async" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }} />
       <span className="cmp-tag" style={{ left: 10, opacity: pos > 12 ? 1 : 0 }}>{afterLabel}</span>
       <span className="cmp-tag" style={{ right: 10, opacity: pos < 88 ? 1 : 0 }}>{beforeLabel}</span>
       <div className="cmp-line" style={{ left: `${pos}%` }} />
