@@ -7,10 +7,10 @@
 **100% Client-Side, Zero-Upload Media Compression & Govt Form Photo Engine**
 
 <p>
-  <img src="assets/seo/badge-next.svg" alt="Next.js" />
-  <img src="assets/seo/badge-ts.svg" alt="TypeScript" />
-  <img src="assets/seo/badge-privacy.svg" alt="Privacy" />
-  <img src="assets/seo/badge-mit.svg" alt="MIT License" />
+  <img src="assets/seo/badge-next.png" alt="Next.js" />
+  <img src="assets/seo/badge-ts.png" alt="TypeScript" />
+  <img src="assets/seo/badge-privacy.png" alt="Privacy" />
+  <img src="assets/seo/badge-mit.png" alt="MIT License" />
 </p>
 
 </div>
