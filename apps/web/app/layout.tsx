@@ -1,14 +1,9 @@
 import type { Metadata, Viewport } from 'next';
 import Link from 'next/link';
-import { Fraunces, Inter, Geist_Mono } from 'next/font/google';
 import { Intro } from '../components/Intro';
 import { CookieBanner } from '../components/CookieBanner';
 import { SITE_URL } from '../lib/site';
 import './globals.css';
-
-const fraunces = Fraunces({ subsets: ['latin'], weight: ['500'], variable: '--font-display', display: 'swap' });
-const inter = Inter({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-ui', display: 'swap' });
-const geistMono = Geist_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-mono', display: 'swap' });
 
 const DESC =
   'Compress images and PDFs to an exact size like 20, 50, 100 or 200 KB. Resize photos, make passport and Pakistan form photos (PPSC, FPSC, NTS, NADRA), edit PDF. Free, private, no upload.';
@@ -46,7 +41,7 @@ const INIT = `(function(){var d=document.documentElement;try{var p=localStorage.
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning data-theme="light" className={`${fraunces.variable} ${inter.variable} ${geistMono.variable}`}>
+    <html lang="en" suppressHydrationWarning data-theme="light">
       <head>
         <script dangerouslySetInnerHTML={{ __html: INIT }} />
       </head>

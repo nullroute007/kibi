@@ -27,7 +27,7 @@ export default function Privacy() {
       <h2>3. Third-party resources</h2>
       <p>To work, the site loads some resources from other providers. These providers may see your IP address and browser details, like any website you visit. Your files are not sent to them.</p>
       <ul>
-        <li><strong>Fonts</strong> are served from our own domain. Only if you switch the site to Urdu, the Urdu font is loaded from Google Fonts.</li>
+        <li><strong>Fonts:</strong> KIBI uses the fonts already on your device. Only if you switch the site to Urdu, the Urdu font is loaded from Google Fonts.</li>
         <li><strong>cdnjs (Cloudflare)</strong> for the pdf.js, pdf-lib and QR code libraries when you use those tools.</li>
         <li><strong>jsDelivr</strong> for the person-detection model used by the Background tool and the OCR engine. The OCR tool also downloads language data from the Tesseract data host.</li>
       </ul>

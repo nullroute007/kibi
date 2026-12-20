@@ -421,3 +421,11 @@ a.btn { text-decoration: none; }
 [data-perf='low'] .cookie { animation: none; }
 /* v9 */
 :root { --font-urdu: 'Noto Nastaliq Urdu'; }
+
+/* v10 system fonts (nothing to download, faster) */
+:root {
+  --font-ui: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'New York', Georgia, 'Times New Roman', serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Consolas, Menlo, monospace;
+  --font-urdu: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', 'Urdu Typesetting', serif;
+}
