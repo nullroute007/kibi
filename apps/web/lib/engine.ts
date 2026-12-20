@@ -1,4 +1,4 @@
-﻿import { replaceBackgroundSmart, type BgOpts } from './background';
+import { replaceBackgroundSmart, type BgOpts } from './background';
 
 export type Fmt = 'auto' | 'jpeg' | 'png' | 'webp';
 export type F = 'jpeg' | 'png' | 'webp';

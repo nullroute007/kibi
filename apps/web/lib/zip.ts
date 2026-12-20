@@ -1,4 +1,4 @@
-﻿const TABLE = (() => {
+const TABLE = (() => {
   const t = new Uint32Array(256);
   for (let n = 0; n < 256; n++) {
     let c = n;

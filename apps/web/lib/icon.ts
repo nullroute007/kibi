@@ -1,4 +1,4 @@
-﻿const PNG = [0x89, 0x50, 0x4e, 0x47];
+const PNG = [0x89, 0x50, 0x4e, 0x47];
 const isPng = (b: Uint8Array) => PNG.every((v, i) => b[i] === v);
 const toFile = (b: Uint8Array) => new File([b.slice() as unknown as BlobPart], 'icon.png', { type: 'image/png' });
 

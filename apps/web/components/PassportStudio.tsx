@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 import { useRef, useState } from 'react';
 import { clampOff, layout, type PassDoc, type StudioState } from '../lib/passport';
 import type { Dict } from '../lib/i18n';

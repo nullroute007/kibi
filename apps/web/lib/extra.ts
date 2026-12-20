@@ -1,4 +1,4 @@
-﻿import type { MegaGroup } from './tools';
+import type { MegaGroup } from './tools';
 import type { SeoPage } from './site';
 
 /* Part 2 tools plug in here. */

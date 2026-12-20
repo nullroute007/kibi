@@ -1,4 +1,4 @@
-﻿import Link from 'next/link';
+import Link from 'next/link';
 import { StaticPage } from '../components/StaticPage';
 
 export default function NotFound() {

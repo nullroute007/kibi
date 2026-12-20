@@ -1,7 +1,7 @@
-﻿import { ImageResponse } from 'next/og';
+import { ImageResponse } from 'next/og';
 
 export const runtime = 'edge';
-export const alt = 'KIBI â€” Exact KB Image, PDF & Document Studio';
+export const alt = 'KIBI — Exact KB Image, PDF & Document Studio';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -61,7 +61,7 @@ export default function Image() {
               color: '#38bdf8',
             }}
           >
-            20KBâ€“200KB Solver  â€¢  PPSC / FPSC / NADRA  â€¢  Batch ZIP  â€¢  100% Local
+            20KB–200KB Solver  •  PPSC / FPSC / NADRA  •  Batch ZIP  •  100% Local
           </div>
         </div>
       </div>

@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 import { useEffect, useRef, useState } from 'react';
 import { Header } from './Header';
 import { Odometer } from './Odometer';
@@ -280,9 +280,9 @@ export function Workspace({ initialMode, initialKB, heading, children }: { initi
   const ratio = before ? Math.min(1, live / before) : 1;
   const showResult = busy || !!res;
   const islandText =
-    phase === 'working' ? `${t.attempt} ${attempt} Â· ${fmtBytes(live)}`
+    phase === 'working' ? `${t.attempt} ${attempt} · ${fmtBytes(live)}`
     : phase === 'analyzing' ? t.analyzing
-    : phase === 'done' && res ? `${t.saved} ${fmtBytes(res.before)} â†’ ${fmtBytes(res.after)}`
+    : phase === 'done' && res ? `${t.saved} ${fmtBytes(res.before)} → ${fmtBytes(res.after)}`
     : phase === 'warning' ? t.floor
     : phase === 'error' ? t.failed
     : t.ready;
@@ -309,14 +309,14 @@ export function Workspace({ initialMode, initialKB, heading, children }: { initi
             : items.map((it) => (
               <button key={it.label} type="button" className="chip" data-active={!pct && rw === String(it.w) && rh === String(it.h)}
                 onClick={() => { setRw(String(it.w)); setRh(String(it.h)); setPct(null); }}>
-                {it.label} <span className="mono muted" style={{ fontSize: '0.75rem' }}>{it.w}Ã—{it.h}</span>
+                {it.label} <span className="mono muted" style={{ fontSize: '0.75rem' }}>{it.w}×{it.h}</span>
               </button>
             ))}
         </div>
         <div className="row" style={{ marginTop: '0.9rem' }}>
           <span className="muted">{u2.custom}</span>
           <input className="input w-dim" dir="ltr" inputMode="numeric" placeholder={t.width} aria-label={t.width} value={rw} onChange={(e) => { setRw(e.target.value.replace(/\D/g, '')); setPct(null); }} />
-          <span aria-hidden="true">Ã—</span>
+          <span aria-hidden="true">×</span>
           <input className="input w-dim" dir="ltr" inputMode="numeric" placeholder={t.height} aria-label={t.height} value={rh} onChange={(e) => { setRh(e.target.value.replace(/\D/g, '')); setPct(null); }} />
           {withScale && rw && rh && !pct && (
             <span className="chips">
@@ -372,9 +372,9 @@ export function Workspace({ initialMode, initialKB, heading, children }: { initi
               onDragLeave={() => setHover(false)}
               onDrop={(e) => { e.preventDefault(); setHover(false); takeFiles(Array.from(e.dataTransfer.files)); }}
             >
-              <span className="dz-ico" aria-hidden="true">â‡ª</span>
+              <span className="dz-ico" aria-hidden="true">⇪</span>
               <span className="btn btn-lg">{hover ? t.dropRelease : u.select}</span>
-              <span className="muted">{u.orDrop} Â· {t.dropSub}</span>
+              <span className="muted">{u.orDrop} · {t.dropSub}</span>
               <input
                 type="file" className="sr-only" multiple={multi} accept={accept}
                 onChange={(e) => { takeFiles(Array.from(e.target.files ?? [])); e.target.value = ''; }}
@@ -446,10 +446,10 @@ export function Workspace({ initialMode, initialKB, heading, children }: { initi
               <div className="opt">
                 <p className="opt-title">{u2.longEdge}</p>
                 <div className="chips">
-                  {([['1920', 'HD Â· 1920'], ['2560', '2K Â· 2560'], ['3840', '4K Â· 3840'], ['7680', '8K Â· 7680']] as const).map(([k, label]) => (
+                  {([['1920', 'HD · 1920'], ['2560', '2K · 2560'], ['3840', '4K · 3840'], ['7680', '8K · 7680']] as const).map(([k, label]) => (
                     <button key={k} type="button" className="chip" data-active={upEdge === k} onClick={() => setUpEdge(k)}>{label}</button>
                   ))}
-                  <button type="button" className="chip" data-active={sharpen} onClick={() => setSharpen(!sharpen)}>âœ¦ {u2.sharpen}</button>
+                  <button type="button" className="chip" data-active={sharpen} onClick={() => setSharpen(!sharpen)}>✦ {u2.sharpen}</button>
                 </div>
                 <p className="note">{t.enhanceNote}</p>
               </div>
@@ -473,7 +473,7 @@ export function Workspace({ initialMode, initialKB, heading, children }: { initi
                     <button key={k} type="button" className="chip" data-active={convFmt === k} onClick={() => setConvFmt(k)}>{label}</button>
                   ))}
                 </div>
-                {icnsMode && <p className="note">{locale === 'ur' ? 'Ø´ÙØ§Ù Ø­ØµÛ’ Ø³ÙÛŒØ¯ ÛÙˆ Ø¬Ø§Ø¦ÛŒÚº Ú¯Û’Û” Ø³Ø¨ Ø³Û’ Ø¨Ú‘ÛŒ ØªØµÙˆÛŒØ± Ø§Ø³ØªØ¹Ù…Ø§Ù„ ÛÙˆØªÛŒ ÛÛ’Û”' : 'Transparent areas become white. The largest image inside the icon is used.'}</p>}
+                {icnsMode && <p className="note">{locale === 'ur' ? 'شفاف حصے سفید ہو جائیں گے۔ سب سے بڑی تصویر استعمال ہوتی ہے۔' : 'Transparent areas become white. The largest image inside the icon is used.'}</p>}
               </div>
             )}
 
@@ -489,8 +489,8 @@ export function Workspace({ initialMode, initialKB, heading, children }: { initi
                   <input type="range" min={10} max={120} value={bgTol} onChange={(e) => setBgTol(Number(e.target.value))} />
                 </label>
                 <div className="chips" style={{ marginTop: '0.8rem' }}>
-                  <button type="button" className="chip" data-active={bgMethod === 'auto'} onClick={() => setBgMethod('auto')}>{locale === 'ur' ? 'Ø§Ø³Ù…Ø§Ø±Ù¹ (Ù„ÙˆÚ¯ÙˆÚº Ú©Û’ Ù„ÛŒÛ’)' : 'Smart (people)'}</button>
-                  <button type="button" className="chip" data-active={bgMethod === 'plain'} onClick={() => setBgMethod('plain')}>{locale === 'ur' ? 'Ø³Ø§Ø¯Û Ø¨ÛŒÚ© Ú¯Ø±Ø§Ø¤Ù†Úˆ' : 'Plain background'}</button>
+                  <button type="button" className="chip" data-active={bgMethod === 'auto'} onClick={() => setBgMethod('auto')}>{locale === 'ur' ? 'اسمارٹ (لوگوں کے لیے)' : 'Smart (people)'}</button>
+                  <button type="button" className="chip" data-active={bgMethod === 'plain'} onClick={() => setBgMethod('plain')}>{locale === 'ur' ? 'سادہ بیک گراؤنڈ' : 'Plain background'}</button>
                 </div>
                 <p className="note">{t.bgNote}</p>
               </div>
@@ -593,7 +593,7 @@ export function Workspace({ initialMode, initialKB, heading, children }: { initi
               <div className="result">
                 <div className="sizes" dir="ltr">
                   <span className="from mono">{fmtBytes(before)}</span>
-                  <span className="arrow" aria-hidden="true">â†’</span>
+                  <span className="arrow" aria-hidden="true">→</span>
                   <span
                     className="size-chip" data-done={!!res} data-state={res && !res.reached ? 'warn' : ''}
                     style={{ transform: `scale(${1.015 - 0.015 * ratio}, ${0.94 + 0.06 * ratio})` }}
@@ -609,7 +609,7 @@ export function Workspace({ initialMode, initialKB, heading, children }: { initi
                   <>
                     <div className="meta">
                       {res.kind === 'image' && res.w ? (
-                        <span className="mono">{res.w}Ã—{res.h} px Â· {Math.round((res.q ?? 1) * 100)}% Â· {res.attempts} {t.attempt.toLowerCase()}</span>
+                        <span className="mono">{res.w}×{res.h} px · {Math.round((res.q ?? 1) * 100)}% · {res.attempts} {t.attempt.toLowerCase()}</span>
                       ) : res.kind === 'pdf' ? (
                         <span className="mono">{res.attempts} {t.attempt.toLowerCase()}</span>
                       ) : null}
@@ -624,7 +624,7 @@ export function Workspace({ initialMode, initialKB, heading, children }: { initi
                       <img className="pass-out" src={resUrl} alt="" />
                     )}
 
-                    <button type="button" className="btn btn-lg shine" onClick={() => saveBlob(res.blob, res.name)}>â¬‡ {t.download}</button>
+                    <button type="button" className="btn btn-lg shine" onClick={() => saveBlob(res.blob, res.name)}>⬇ {t.download}</button>
                     {res.passport && <button type="button" className="btn btn-ghost" onClick={sheet}>{t.sheet}</button>}
                     <button type="button" className="btn btn-ghost" style={{ minHeight: 40 }} onClick={reset}>{t.again}</button>
 
@@ -635,7 +635,7 @@ export function Workspace({ initialMode, initialKB, heading, children }: { initi
                 )}
               </div>
             ) : (
-              <p className="muted" style={{ textAlign: 'center', margin: 0 }}>â€”</p>
+              <p className="muted" style={{ textAlign: 'center', margin: 0 }}>—</p>
             )}
           </section>
         )}

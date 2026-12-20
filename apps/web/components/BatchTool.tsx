@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 import { useRef, useState } from 'react';
 import { processImage, type Fmt } from '../lib/engine';
 import { makeZip } from '../lib/zip';
@@ -23,7 +23,7 @@ export function BatchTool({ locale }: { locale: Locale; sub?: string }) {
 
   function take(list: File[]) {
     const imgs = list.filter((f) => f.type.startsWith('image/')).slice(0, MAXF);
-    if (!imgs.length) { setErr(s('Please choose image files.', 'Ø¨Ø±Ø§Û Ú©Ø±Ù… ØªØµØ§ÙˆÛŒØ± Ù…Ù†ØªØ®Ø¨ Ú©Ø±ÛŒÚºÛ”')); return; }
+    if (!imgs.length) { setErr(s('Please choose image files.', 'براہ کرم تصاویر منتخب کریں۔')); return; }
     setErr(''); setZip(null);
     setRows(imgs.map((file) => ({ file, state: 'wait' as const })));
   }
@@ -32,7 +32,7 @@ export function BatchTool({ locale }: { locale: Locale; sub?: string }) {
 
   async function run() {
     const target = Number(kb) * 1024;
-    if (!(target >= 5 * 1024)) { setErr(s('Enter a size of at least 5 KB.', 'Ú©Ù… Ø§Ø² Ú©Ù… 5 KB Ù„Ú©Ú¾ÛŒÚºÛ”')); return; }
+    if (!(target >= 5 * 1024)) { setErr(s('Enter a size of at least 5 KB.', 'کم از کم 5 KB لکھیں۔')); return; }
     const ac = new AbortController();
     abort.current = ac;
     setBusy(true); setZip(null); setErr('');
@@ -57,7 +57,7 @@ export function BatchTool({ locale }: { locale: Locale; sub?: string }) {
         while (used.has(name)) name = `${base}-${kb}kb-${n++}.${r.ext}`;
         used.add(name);
         out.push({ name, blob: r.blob });
-        upd(i, { state: 'done', after: r.blob.size, note: r.reached ? '' : s('above target', 'ÛØ¯Ù Ø³Û’ Ø²ÛŒØ§Ø¯Û') });
+        upd(i, { state: 'done', after: r.blob.size, note: r.reached ? '' : s('above target', 'ہدف سے زیادہ') });
       } catch (e) {
         if (e instanceof DOMException && e.name === 'AbortError') break;
         upd(i, { state: 'fail', note: e instanceof Error ? e.message : 'error' });
@@ -89,9 +89,9 @@ export function BatchTool({ locale }: { locale: Locale; sub?: string }) {
           onDragLeave={() => setHover(false)}
           onDrop={(e) => { e.preventDefault(); setHover(false); take(Array.from(e.dataTransfer.files)); }}
         >
-          <span className="dz-ico" aria-hidden="true">â–¦</span>
-          <span className="btn btn-lg">{s('Select images', 'ØªØµØ§ÙˆÛŒØ± Ù…Ù†ØªØ®Ø¨ Ú©Ø±ÛŒÚº')}</span>
-          <span className="muted">{s(`or drop up to ${MAXF} images here`, `ÛŒØ§ ${MAXF} ØªÚ© ØªØµØ§ÙˆÛŒØ± ÛŒÛØ§Úº ÚˆØ§Ù„ÛŒÚº`)}</span>
+          <span className="dz-ico" aria-hidden="true">▦</span>
+          <span className="btn btn-lg">{s('Select images', 'تصاویر منتخب کریں')}</span>
+          <span className="muted">{s(`or drop up to ${MAXF} images here`, `یا ${MAXF} تک تصاویر یہاں ڈالیں`)}</span>
           <input type="file" multiple accept="image/*" className="sr-only" onChange={(e) => { take(Array.from(e.target.files ?? [])); e.target.value = ''; }} />
         </label>
       ) : (
@@ -104,9 +104,9 @@ export function BatchTool({ locale }: { locale: Locale; sub?: string }) {
             </div>
           </div>
           <div className="row">
-            <span className="muted">{s('Max width', 'Ø²ÛŒØ§Ø¯Û Ø³Û’ Ø²ÛŒØ§Ø¯Û Ú†ÙˆÚ‘Ø§Ø¦ÛŒ')}</span>
+            <span className="muted">{s('Max width', 'زیادہ سے زیادہ چوڑائی')}</span>
             <div className="chips">
-              {[0, 1920, 1280, 1080, 800].map((w) => <button key={w} type="button" className="chip" data-active={maxW === w} onClick={() => setMaxW(w)}>{w ? `${w}px` : s('Original', 'Ø§ØµÙ„')}</button>)}
+              {[0, 1920, 1280, 1080, 800].map((w) => <button key={w} type="button" className="chip" data-active={maxW === w} onClick={() => setMaxW(w)}>{w ? `${w}px` : s('Original', 'اصل')}</button>)}
             </div>
             <select className="select" value={fmt} onChange={(e) => setFmt(e.target.value as Fmt)} aria-label="Format">
               <option value="auto">Auto (JPG)</option><option value="jpeg">JPG</option><option value="webp">WebP</option>
@@ -118,24 +118,24 @@ export function BatchTool({ locale }: { locale: Locale; sub?: string }) {
               <div key={i} className="batch-row">
                 <span className="file-name grow-0">{r.file.name}</span>
                 <span className="grow" />
-                <span className="mono muted">{fmtBytes(r.file.size)}{r.after ? ` â†’ ${fmtBytes(r.after)}` : ''}</span>
-                <span aria-label={r.state}>{r.state === 'done' ? 'âœ“' : r.state === 'work' ? 'â€¦' : r.state === 'fail' ? 'âœ•' : 'Â·'}</span>
+                <span className="mono muted">{fmtBytes(r.file.size)}{r.after ? ` → ${fmtBytes(r.after)}` : ''}</span>
+                <span aria-label={r.state}>{r.state === 'done' ? '✓' : r.state === 'work' ? '…' : r.state === 'fail' ? '✕' : '·'}</span>
                 {r.note && <span className="muted">{r.note}</span>}
               </div>
             ))}
           </div>
 
           {(busy || done > 0) && <div className="bar"><i style={{ width: `${pct}%` }} /></div>}
-          {done > 0 && !busy && <p className="note">{done}/{rows.length} Â· {fmtBytes(before)} â†’ {fmtBytes(after)}</p>}
+          {done > 0 && !busy && <p className="note">{done}/{rows.length} · {fmtBytes(before)} → {fmtBytes(after)}</p>}
           {err && <p className="err" role="alert">{err}</p>}
 
           <div className="row" style={{ marginTop: '1rem' }}>
-            <button type="button" className="btn btn-ghost" onClick={() => { abort.current?.abort(); setRows([]); setZip(null); setBusy(false); }}>{s('Clear', 'ØµØ§Ù Ú©Ø±ÛŒÚº')}</button>
+            <button type="button" className="btn btn-ghost" onClick={() => { abort.current?.abort(); setRows([]); setZip(null); setBusy(false); }}>{s('Clear', 'صاف کریں')}</button>
             <span className="grow" />
             {busy
-              ? <button type="button" className="btn btn-ghost" onClick={() => abort.current?.abort()}>{s('Cancel', 'Ù…Ù†Ø³ÙˆØ®')}</button>
-              : <button type="button" className="btn" onClick={run}>{s('Compress all', 'Ø³Ø¨ Ú©Ù…Ù¾Ø±ÛŒØ³ Ú©Ø±ÛŒÚº')}</button>}
-            {zip && !busy && <button type="button" className="btn btn-lg shine" onClick={saveZip}>â¬‡ {s('Download ZIP', 'ZIP ÚˆØ§Ø¤Ù† Ù„ÙˆÚˆ')}</button>}
+              ? <button type="button" className="btn btn-ghost" onClick={() => abort.current?.abort()}>{s('Cancel', 'منسوخ')}</button>
+              : <button type="button" className="btn" onClick={run}>{s('Compress all', 'سب کمپریس کریں')}</button>}
+            {zip && !busy && <button type="button" className="btn btn-lg shine" onClick={saveZip}>⬇ {s('Download ZIP', 'ZIP ڈاؤن لوڈ')}</button>}
           </div>
         </>
       )}

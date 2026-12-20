@@ -1,4 +1,4 @@
-﻿export interface SizeItem { label: string; w: number; h: number }
+export interface SizeItem { label: string; w: number; h: number }
 export interface SizeGroup { id: 'social' | 'screen' | 'square' | 'web'; items: SizeItem[] }
 
 export const SIZE_GROUPS: SizeGroup[] = [
@@ -25,8 +25,8 @@ export const SIZE_GROUPS: SizeGroup[] = [
       { label: 'Full HD', w: 1920, h: 1080 },
       { label: '2K', w: 2560, h: 1440 },
       { label: '4K', w: 3840, h: 2160 },
-      { label: '1200 Ã— 800', w: 1200, h: 800 },
-      { label: '1200 Ã— 900', w: 1200, h: 900 },
+      { label: '1200 × 800', w: 1200, h: 800 },
+      { label: '1200 × 900', w: 1200, h: 900 },
     ],
   },
   {

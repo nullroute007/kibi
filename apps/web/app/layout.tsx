@@ -1,37 +1,72 @@
-﻿import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
+import Link from 'next/link';
+import { Fraunces, Inter, Geist_Mono } from 'next/font/google';
+import { Intro } from '../components/Intro';
+import { SITE_URL } from '../lib/site';
+import './globals.css';
 
-const LIVE_URL = 'https://kibipdfcompresser.vercel.app';
+const fraunces = Fraunces({ subsets: ['latin'], weight: ['500'], variable: '--font-display', display: 'swap' });
+const inter = Inter({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-ui', display: 'swap' });
+const geistMono = Geist_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-mono', display: 'swap' });
+
+const DESC =
+  'Compress images and PDFs to an exact size like 20, 50, 100 or 200 KB. Resize photos, make passport and Pakistan form photos (PPSC, FPSC, NTS, NADRA), edit PDF. Free, private, no upload.';
 
 export const metadata: Metadata = {
-  metadataBase: new URL(LIVE_URL),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: 'KIBI â€“ Compress Image & PDF to Exact KB (20KB, 50KB, 100KB, 200KB)',
+    default: 'KIBI – Compress Image & PDF to Exact KB (20KB, 50KB, 100KB, 200KB) | Free & Private',
     template: '%s | KIBI',
   },
-  description:
-    'Compress images and PDFs to exact KB size, make Passport/CNIC & PPSC/FPSC/NADRA photos, batch compress to ZIP, and edit PDFs privately in your browser.',
+  description: DESC,
+  applicationName: 'KIBI',
+  keywords: [
+    'compress image to 100kb', 'compress pdf to 200kb', 'image compressor', 'pdf compressor', 'resize image online',
+    'passport photo maker', 'ppsc photo size', 'fpsc photo size', 'nts photo size', 'nadra photo size',
+    'photo ka size kam karein', 'edit pdf online', 'upscale image 4k',
+  ],
+  authors: [{ name: 'null developer' }],
+  creator: 'null developer',
+  alternates: { canonical: '/' },
   openGraph: {
-    title: 'KIBI â€“ Compress Image & PDF to Exact KB',
-    description:
-      'Exact KB image & PDF compressor, PPSC/FPSC/NADRA photo presets, Batch ZIP, and private browser-side tools.',
-    url: LIVE_URL,
-    siteName: 'KIBI',
-    images: [
-      {
-        url: `${LIVE_URL}/og-preview.png`,
-        width: 1200,
-        height: 630,
-        alt: 'KIBI â€” Exact KB Image & PDF Studio',
-      },
-    ],
-    locale: 'en_US',
-    type: 'website',
+    type: 'website', url: SITE_URL, siteName: 'KIBI', locale: 'en_US',
+    title: 'KIBI – Exactly the size you need', description: DESC,
+    images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'KIBI' }],
   },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'KIBI â€“ Compress Image & PDF to Exact KB',
-    description:
-      'Compress images & PDFs to exact KB, make Passport/CNIC & PPSC/FPSC photos privately in your browser.',
-    images: [`${LIVE_URL}/og-preview.png`],
-  },
+  twitter: { card: 'summary_large_image', title: 'KIBI – Exactly the size you need', description: DESC, images: ['/opengraph-image'] },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 } },
+  category: 'technology',
+  verification: process.env.NEXT_PUBLIC_GSC_VERIFICATION ? { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION } : undefined,
 };
+
+export const viewport: Viewport = { themeColor: '#FFFFFF', width: 'device-width', initialScale: 1 };
+
+const INIT = `(function(){try{var p=localStorage.getItem('kibi-theme');document.documentElement.setAttribute('data-theme',p==='dark'?'dark':'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}try{if(sessionStorage.getItem('kibi-intro'))document.documentElement.setAttribute('data-intro-seen','1')}catch(e){}})();`;
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" suppressHydrationWarning data-theme="light" className={`${fraunces.variable} ${inter.variable} ${geistMono.variable}`}>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500&display=swap" />
+        <script dangerouslySetInnerHTML={{ __html: INIT }} />
+      </head>
+      <body>
+        <div className="mesh" aria-hidden="true" />
+        {children}
+        <footer className="footer">
+          <nav className="foot-links" aria-label="Footer">
+            <Link href="/about">About</Link>
+            <Link href="/faq">FAQ</Link>
+            <Link href="/privacy">Privacy</Link>
+            <Link href="/terms">Terms</Link>
+            <Link href="/contact">Contact</Link>
+          </nav>
+          null developer
+        </footer>
+        <Intro />
+      </body>
+    </html>
+  );
+}
