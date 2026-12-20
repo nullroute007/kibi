@@ -103,6 +103,12 @@ export function Workspace({ initialMode, initialKB, heading, children }: { initi
   useEffect(() => {
     document.documentElement.lang = locale;
     document.documentElement.dir = locale === 'ur' ? 'rtl' : 'ltr';
+    if (locale === 'ur' && !document.getElementById('urdu-font')) {
+      const l = document.createElement('link');
+      l.id = 'urdu-font'; l.rel = 'stylesheet';
+      l.href = 'https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500&display=swap';
+      document.head.appendChild(l);
+    }
   }, [locale]);
 
   useEffect(() => {

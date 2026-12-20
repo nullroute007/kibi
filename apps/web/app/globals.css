@@ -419,3 +419,5 @@ a.btn { text-decoration: none; }
 .cookie .row { gap: 0.5rem; margin-top: 0.2rem; }
 @keyframes cookie-in { from { opacity: 0; transform: translate(-50%, 24px) scale(0.97); } to { opacity: 1; transform: translate(-50%, 0) scale(1); } }
 [data-perf='low'] .cookie { animation: none; }
+/* v9 */
+:root { --font-urdu: 'Noto Nastaliq Urdu'; }
