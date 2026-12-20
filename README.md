@@ -6,10 +6,12 @@
 
 **100% Client-Side, Zero-Upload Media Compression & Govt Form Photo Engine**
 
-[![Next.js](https://shields.io)](https://nextjs.org)
-[![TypeScript](https://shields.io)](https://typescriptlang.org)
-[![Privacy](https://shields.io)](https://github.com)
-[![License: MIT](https://shields.io)](LICENSE)
+<p>
+  <img src="https://shields.io" alt="Next.js" />
+  <img src="https://shields.io" alt="TypeScript" />
+  <img src="https://shields.io" alt="Privacy" />
+  <img src="https://shields.io" alt="MIT License" />
+</p>
 
 </div>
 

@@ -1,18 +1,73 @@
 import { ImageResponse } from 'next/og';
 
-export const alt = 'KIBI – Exactly the size you need';
+export const runtime = 'edge';
+export const alt = 'KIBI — Exact KB Image, PDF & Document Studio';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
-export default function OgImage() {
+export default function Image() {
   return new ImageResponse(
     (
-      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', width: '100%', height: '100%', background: 'linear-gradient(135deg,#0A192F,#1D3557)', color: '#fff' }}>
-        <div style={{ display: 'flex', fontSize: 150, fontWeight: 700, letterSpacing: 28 }}>KIBI</div>
-        <div style={{ display: 'flex', fontSize: 46, marginTop: 18, opacity: 0.9 }}>Exactly the size you need.</div>
-        <div style={{ display: 'flex', fontSize: 28, marginTop: 44, opacity: 0.6 }}>Compress · Resize · Passport photo · PDF tools</div>
+      <div
+        style={{
+          width: '100%',
+          height: '100%',
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'center',
+          backgroundColor: '#132638',
+          backgroundImage: 'linear-gradient(135deg, #162b40 0%, #0d1b2a 100%)',
+          padding: '40px',
+          fontFamily: 'sans-serif',
+        }}
+      >
+        <div
+          style={{
+            width: '100%',
+            height: '100%',
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'center',
+            padding: '60px 70px',
+            border: '2px solid #2b4c6f',
+            borderRadius: '16px',
+            backgroundColor: 'rgba(19, 41, 61, 0.7)',
+          }}
+        >
+          <div
+            style={{
+              fontSize: '76px',
+              fontWeight: 900,
+              color: '#ffffff',
+              letterSpacing: '0.04em',
+              marginBottom: '20px',
+            }}
+          >
+            KIBI STUDIO
+          </div>
+          <div
+            style={{
+              fontSize: '36px',
+              fontWeight: 500,
+              color: '#cbd5e1',
+              marginBottom: '36px',
+            }}
+          >
+            Exact KB Image, PDF & Document Studio
+          </div>
+          <div
+            style={{
+              fontSize: '26px',
+              fontWeight: 700,
+              color: '#38bdf8',
+              letterSpacing: '0.02em',
+            }}
+          >
+            20KB–200KB Solver  •  PPSC / FPSC / NADRA  •  Batch ZIP  •  100% Local
+          </div>
+        </div>
       </div>
     ),
-    size,
+    { ...size }
   );
 }
