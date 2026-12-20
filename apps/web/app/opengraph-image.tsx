@@ -16,8 +16,7 @@ export default function Image() {
           flexDirection: 'column',
           justifyContent: 'center',
           backgroundColor: '#132638',
-          backgroundImage: 'linear-gradient(135deg, #162b40 0%, #0d1b2a 100%)',
-          padding: '40px',
+          padding: '44px',
           fontFamily: 'sans-serif',
         }}
       >
@@ -28,39 +27,38 @@ export default function Image() {
             display: 'flex',
             flexDirection: 'column',
             justifyContent: 'center',
-            padding: '60px 70px',
+            padding: '56px 68px',
             border: '2px solid #2b4c6f',
-            borderRadius: '16px',
-            backgroundColor: 'rgba(19, 41, 61, 0.7)',
+            borderRadius: '14px',
+            backgroundColor: '#162d42',
           }}
         >
           <div
             style={{
-              fontSize: '76px',
+              fontSize: '74px',
               fontWeight: 900,
               color: '#ffffff',
-              letterSpacing: '0.04em',
-              marginBottom: '20px',
+              letterSpacing: '0.03em',
+              marginBottom: '18px',
             }}
           >
             KIBI STUDIO
           </div>
           <div
             style={{
-              fontSize: '36px',
+              fontSize: '34px',
               fontWeight: 500,
-              color: '#cbd5e1',
-              marginBottom: '36px',
+              color: '#e2e8f0',
+              marginBottom: '34px',
             }}
           >
             Exact KB Image, PDF & Document Studio
           </div>
           <div
             style={{
-              fontSize: '26px',
+              fontSize: '25px',
               fontWeight: 700,
               color: '#38bdf8',
-              letterSpacing: '0.02em',
             }}
           >
             20KB–200KB Solver  •  PPSC / FPSC / NADRA  •  Batch ZIP  •  100% Local
