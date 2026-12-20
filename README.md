@@ -1,51 +1,49 @@
-﻿# KIBI — Exact KB Image, PDF & Document Studio
+﻿<div align="center">
 
-> **100% Private, Browser-Side Media & Document Toolkit** — Compress images and PDFs to exact KB sizes, prepare official ID photos (PPSC, FPSC, NTS, NADRA), and batch-process files with zero server uploads.
+<img src="assets/seo/og-preview.png" alt="KIBI Banner" width="100%" />
+
+# KIBI — Exact KB Image, PDF & Document Studio
+
+**100% Client-Side, Zero-Upload Media Compression & Govt Form Photo Engine**
+
+[![Next.js](https://shields.io)](https://nextjs.org)
+[![TypeScript](https://shields.io)](https://typescriptlang.org)
+[![Privacy](https://shields.io)](https://github.com)
+[![License: MIT](https://shields.io)](LICENSE)
+
+</div>
 
 ---
 
-## ✨ Key Features
+## Live Preview & Interactive Showcase
 
-- **Exact KB Compression:** Compress JPEG, PNG, WebP, and PDF files to exact target sizes (20KB, 50KB, 100KB, 200KB).
-- **Pakistan Govt & Exam Presets:** One-click photo and document sizing for **PPSC, FPSC, NTS, and NADRA**.
-- **Passport & CNIC Studio:** Auto-crop, resize, and background replacement for official IDs.
-- **Batch Compress (ZIP):** Process multiple images simultaneously and download as a single ZIP archive.
-- **AI Upscaling & Background Tools:** Upscale images to 4K/8K, remove backgrounds, and convert formats (ICO/ICNS, JPG, PNG, WebP).
-- **PDF Suite:** Merge, split, edit, and compress PDFs directly in the browser.
-- **Bilingual & Theme Support:** Full **English / Urdu (اردو)** interface with Dark & Light modes.
+* **Live Web App:** [Launch KIBI Studio](https://vercel.app) *(Update with your live Vercel URL)*
+* **Zero Server Upload:** Runs 100% locally in your browser using WebAssembly & Canvas engines—your documents never leave your device.
 
 ---
 
-## 🏗️ Monorepo Architecture
+## Feature Breakdown (Pro Capabilities)
 
-`	ext
+| Module | Key Features Included |
+| :--- | :--- |
+| **Exact KB Optimizer** | Binary-search quality solver to hit exact file sizes (`20KB`, `50KB`, `100KB`, `200KB`) without visible artifacts. |
+| **Pakistan Govt & Exam Presets** | One-click dimension & KB compliance presets for **PPSC, FPSC, NTS, and NADRA** applications. |
+| **Passport & CNIC Studio** | Auto-crop, background replacement, and print-ready sheet generator for official IDs. |
+| **Batch Compress (ZIP)** | Multi-file parallel processing queue with instant single-click `.zip` archive export. |
+| **AI Upscale & Format Suite** | 4K/8K upscaling, background removal, and lossless conversion (`ICO/ICNS`, `JPG`, `PNG`, `WebP`). |
+| **Client-Side PDF Engine** | Merge, split, reorder, compress, and convert images to PDF directly in memory. |
+| **Bilingual & Spatial UI** | Full **English / Urdu (اردو)** localization with Dark/Light themes and odometer metrics. |
+
+---
+
+## Monorepo Architecture
+
+```text
 kibi/
 ├── apps/
-│   └── web/            # Next.js App Router frontend & client-side engines
-└── packages/
-    └── presets/        # Shared size presets & validation schemas
-`
-
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-- Node.js 18+
-- npm 9+
-
-### Local Development
-`ash
-# Install dependencies
-npm install
-
-# Run development server
-npm run dev
-`
-
-Open [http://localhost:3000](http://localhost:3000) in your browser.
-
----
-
-## 🔒 Privacy First
-All image, PDF, and file operations run locally inside your browser. No user files are ever uploaded or stored on external servers.
+│   └── web/            # Next.js App Router frontend, UI components & WASM/Canvas engines
+├── packages/
+│   └── presets/        # Shared govt/exam dimension & KB validation schemas
+└── assets/
+    └── seo/            # Open Graph & README showcase banner
+```
