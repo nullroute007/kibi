@@ -19,7 +19,7 @@
 
 ## Live Preview & Interactive Showcase
 
-* **Live Web App:** [Launch KIBI Studio](https://vercel.app) *(Update with your live Vercel URL)*
+* **Live Web App:** [Launch KIBI Studio](https://kibipdfcompresser.vercel.app)
 * **Zero Server Upload:** Runs 100% locally in your browser using WebAssembly & Canvas engines—your documents never leave your device.
 
 ---
