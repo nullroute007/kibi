@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import Link from 'next/link';
 import { Fraunces, Inter, Geist_Mono, Noto_Nastaliq_Urdu } from 'next/font/google';
 import { Intro } from '../components/Intro';
+import { CookieBanner } from '../components/CookieBanner';
 import { SITE_URL } from '../lib/site';
 import './globals.css';
 
@@ -64,6 +65,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           null developer
         </footer>
         <Intro />
+        <CookieBanner />
       </body>
     </html>
   );

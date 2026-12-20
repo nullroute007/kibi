@@ -20,7 +20,7 @@ export default function Privacy() {
       <h2>2. What is saved on your device</h2>
       <ul>
         <li><strong>Theme preference</strong> (light or dark) in your browser&apos;s local storage.</li>
-        <li><strong>Intro animation flag</strong> in session storage, so the intro plays once per visit.</li>
+        <li><strong>Intro animation flag</strong> in session storage, so the intro plays once per visit.</li><li><strong>Cookie notice choice</strong> in local storage, so we do not ask you again.</li>
       </ul>
       <p>We do not use tracking cookies. You can clear this data any time from your browser settings.</p>
 

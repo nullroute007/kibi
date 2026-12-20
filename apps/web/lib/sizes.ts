@@ -25,6 +25,7 @@ export const SIZE_GROUPS: SizeGroup[] = [
       { label: 'Full HD', w: 1920, h: 1080 },
       { label: '2K', w: 2560, h: 1440 },
       { label: '4K', w: 3840, h: 2160 },
+      { label: '8K', w: 7680, h: 4320 },
       { label: '1200 × 800', w: 1200, h: 800 },
       { label: '1200 × 900', w: 1200, h: 900 },
     ],

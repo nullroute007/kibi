@@ -34,7 +34,7 @@ export function SeoContent({ page }: { page: SeoPage }) {
       <h3>More free tools</h3>
       <div className="seo-links">
         {ALL_PAGES.filter((x) => x.slug !== page.slug).map((x) => (
-          <Link key={x.slug} href={`/${x.slug}`}>{x.h1}</Link>
+          <Link key={x.slug} href={`/${x.slug}`} prefetch={false}>{x.h1}</Link>
         ))}
       </div>
     </section>

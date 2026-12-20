@@ -3,8 +3,9 @@ import { useEffect, useRef, useState } from 'react';
 import { Header } from './Header';
 import { Odometer } from './Odometer';
 import { Compare } from './Compare';
-import { PdfEditor } from './PdfEditor';
-import { PassportStudio } from './PassportStudio';
+import dynamic from 'next/dynamic';
+const PdfEditor = dynamic(() => import('./PdfEditor').then((m) => m.PdfEditor), { ssr: false });
+const PassportStudio = dynamic(() => import('./PassportStudio').then((m) => m.PassportStudio), { ssr: false });
 import { processImage, fitCanvas, type Fmt, type ImgOpts } from '../lib/engine';
 import { compressPdf, imagesToPdf } from '../lib/pdf';
 import { iconToImageFile } from '../lib/icon';
@@ -62,6 +63,7 @@ export function Workspace({ initialMode, initialKB, heading, children }: { initi
   const [customColor, setCustomColor] = useState('#FFFFFF');
   const [bgTol, setBgTol] = useState(40);
   const [bgMethod, setBgMethod] = useState<'auto' | 'plain'>('auto');
+  const [bgStudio, setBgStudio] = useState(false);
   const [fmtSel, setFmtSel] = useState<Fmt>('auto');
   const [tmode, setTmode] = useState<'under' | 'closest'>('under');
   const [lock, setLock] = useState(false);
@@ -245,7 +247,7 @@ export function Workspace({ initialMode, initialKB, heading, children }: { initi
         }
         if (mode.tool === 'bg') {
           const color = bgChoice === 'remove' ? null : bgChoice === 'white' ? BG_COLORS.white : bgChoice === 'blue' ? BG_COLORS.blue : customColor;
-          o.bg = { color, tolerance: bgTol, method: bgMethod };
+          o.bg = { color, tolerance: bgTol, method: bgMethod, studio: bgStudio };
         }
         if (mode.tool === 'enhance') { o.longEdge = Number(upEdge); o.sharpen = sharpen; }
         const r = await processImage(src, o);
@@ -491,6 +493,10 @@ export function Workspace({ initialMode, initialKB, heading, children }: { initi
                 <div className="chips" style={{ marginTop: '0.8rem' }}>
                   <button type="button" className="chip" data-active={bgMethod === 'auto'} onClick={() => setBgMethod('auto')}>{locale === 'ur' ? 'اسمارٹ (لوگوں کے لیے)' : 'Smart (people)'}</button>
                   <button type="button" className="chip" data-active={bgMethod === 'plain'} onClick={() => setBgMethod('plain')}>{locale === 'ur' ? 'سادہ بیک گراؤنڈ' : 'Plain background'}</button>
+                </div>
+                <div className="chips" style={{ marginTop: '0.6rem' }}>
+                  <button type="button" className="chip" data-active={!bgStudio} onClick={() => setBgStudio(false)}>{locale === 'ur' ? 'سادہ رنگ' : 'Pure colour'}</button>
+                  <button type="button" className="chip" data-active={bgStudio} onClick={() => setBgStudio(true)}>{locale === 'ur' ? 'اسٹوڈیو گریڈینٹ' : 'Studio gradient'}</button>
                 </div>
                 <p className="note">{t.bgNote}</p>
               </div>

@@ -82,7 +82,9 @@ export async function transcodeVideo(file: File, o: VideoOpts): Promise<VideoRes
     draw();
     await finished;
     if (aborted) throw new DOMException('Cancelled', 'AbortError');
-    return { blob: new Blob(chunks, { type: mime.split(';')[0] }), ext, w: tw, h: th };
+    const blob = new Blob(chunks, { type: mime.split(';')[0] });
+    if (blob.size < 1000) throw new Error('Your computer could not encode this size. Try a smaller size such as 4K or 1080p.');
+    return { blob, ext, w: tw, h: th };
   } finally {
     cancelAnimationFrame(raf);
     URL.revokeObjectURL(url);

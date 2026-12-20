@@ -33,6 +33,11 @@ export function Header({ mode, onSelect, locale, onLocale }: Props) {
     return () => { document.removeEventListener('mousedown', down); document.removeEventListener('keydown', key); };
   }, []);
 
+  useEffect(() => {
+    document.body.style.overflow = mega ? 'hidden' : '';
+    return () => { document.body.style.overflow = ''; };
+  }, [mega]);
+
   const toggle = () => {
     const next: Theme = theme === 'light' ? 'dark' : 'light';
     document.documentElement.setAttribute('data-theme', next);
@@ -50,7 +55,6 @@ export function Header({ mode, onSelect, locale, onLocale }: Props) {
         <span style={{ opacity: locale === 'ur' ? 1 : 0.45 }}>اردو</span>
       </button>
       <button type="button" className="ctl" onClick={toggle} aria-label="Light or dark mode">{theme === 'light' ? '☀ Light' : '☾ Dark'}</button>
-      <button type="button" className="ctl" title="Lite mode (faster on slow devices)" aria-label="Lite mode" onClick={() => { const el = document.documentElement; const on = el.getAttribute('data-perf') !== 'low'; if (on) el.setAttribute('data-perf', 'low'); else el.removeAttribute('data-perf'); try { localStorage.setItem('kibi-lite', on ? '1' : '0'); } catch { /* ignore */ } }}>⚡</button>
     </>
   );
 

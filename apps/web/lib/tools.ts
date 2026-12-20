@@ -39,7 +39,7 @@ const BASE: MegaGroup[] = [
     title: b('Create', 'بنائیں'),
     items: [
       { label: b('Passport / CNIC photo', 'پاسپورٹ / شناختی کارڈ فوٹو'), icon: 'ID', mode: { tool: 'passport' } },
-      { label: b('Pakistan forms (PPSC · FPSC · NTS · NADRA)', 'پاکستانی فارم'), icon: 'PK', mode: { tool: 'passport', sub: 'pk' } },
+      { label: b('Pakistan form photo', 'پاکستانی فارم فوٹو'), icon: 'PK', mode: { tool: 'passport', sub: 'pk' } },
       { label: b('Images to PDF', 'تصاویر سے PDF'), icon: 'PDF', mode: { tool: 'pdf', sub: 'images' } },
     ],
   },

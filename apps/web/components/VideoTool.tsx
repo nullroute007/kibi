@@ -4,9 +4,9 @@ import { probeVideo, transcodeVideo, type VideoInfo } from '../lib/video';
 import { fmtBytes } from '../lib/format';
 import type { Locale } from '../lib/tools';
 
-const RES = [0, 480, 720, 1080, 1440, 2160];
-const RES_LABEL: Record<number, string> = { 0: 'Original', 480: '480p', 720: '720p HD', 1080: '1080p Full HD', 1440: '1440p 2K', 2160: '2160p 4K' };
-const BASE_BR: Record<number, number> = { 480: 1.2e6, 720: 2.8e6, 1080: 5.5e6, 1440: 10e6, 2160: 20e6 };
+const RES = [0, 480, 720, 1080, 1440, 2160, 4320];
+const RES_LABEL: Record<number, string> = { 0: 'Original', 480: '480p', 720: '720p HD', 1080: '1080p Full HD', 1440: '1440p 2K', 2160: '2160p 4K', 4320: '4320p 8K (experimental)' };
+const BASE_BR: Record<number, number> = { 480: 1.2e6, 720: 2.8e6, 1080: 5.5e6, 1440: 10e6, 2160: 20e6, 4320: 45e6 };
 const QUAL = [['Small', 0.6], ['Balanced', 1], ['High', 1.6]] as const;
 
 function nearestBr(h: number) {
@@ -97,7 +97,7 @@ export function VideoTool({ locale, sub }: { locale: Locale; sub?: string }) {
                 <span className="muted">MB</span>
               </span>
             </div>
-            {info && <p className="note">{s('Estimated size', 'اندازاً سائز')}: {fmtBytes(est)}</p>}
+            {info && <p className="note">{s('Estimated size', 'اندازاً سائز')}: {fmtBytes(est)}</p>}{res === 4320 && <p className="note" style={{ color: 'var(--warn)' }}>{s('8K video is experimental. Most computers cannot encode it and may show an error.', '8K ویڈیو تجرباتی ہے۔ زیادہ تر کمپیوٹر اسے انکوڈ نہیں کر سکتے، ایرر آ سکتا ہے۔')}</p>}
           </div>
 
           <p className="note" style={{ marginTop: 0 }}>{s('This runs in real time inside your browser, so it takes about as long as the video. Keep this tab open and visible. 4K needs a strong computer. Making a video bigger cannot add real detail.', 'یہ آپ کے براؤزر میں اصل وقت میں چلتا ہے، یعنی ویڈیو جتنا وقت لگے گا۔ یہ ٹیب کھلا اور نظر آتا رہے۔ 4K کے لیے طاقتور کمپیوٹر چاہیے۔ ویڈیو بڑی کرنے سے نئی تفصیل نہیں بنتی۔')}</p>

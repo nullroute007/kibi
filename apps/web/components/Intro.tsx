@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import { Logo } from './Logo';
 
-const done = () => { try { sessionStorage.setItem('kibi-intro', '1'); } catch { /* ignore */ } };
+const done = () => { try { sessionStorage.setItem('kibi-intro', '1'); } catch { /* ignore */ } window.dispatchEvent(new Event('kibi-intro-done')); };
 
 function Doc({ kind, from, to, n }: { kind: 'img' | 'pdf'; from: string; to: string; n: 1 | 2 }) {
   const frame = <rect x="1" y="1" width="158" height="198" rx="14" fill="currentColor" fillOpacity="0.05" stroke="currentColor" strokeOpacity="0.45" strokeWidth="1.5" />;
