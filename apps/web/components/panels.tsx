@@ -1,4 +1,4 @@
-import type { ComponentType } from 'react';
+﻿import type { ComponentType } from 'react';
 import type { Locale } from '../lib/tools';
 import { BatchTool } from './BatchTool';
 

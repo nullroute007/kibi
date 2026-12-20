@@ -1,4 +1,4 @@
-export interface BgOpts {
+﻿export interface BgOpts {
   color: string | null; // null = transparent
   tolerance: number;    // 10 to 120
   method?: 'auto' | 'person' | 'plain';

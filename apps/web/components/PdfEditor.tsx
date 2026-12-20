@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { useEffect, useRef, useState } from 'react';
 import { loadPdfLibs } from '../lib/pdf';
@@ -28,7 +28,7 @@ const L = {
     s1: '1. Click any text on the page', s2: '2. Type to change it', s3: '3. Press Download',
     edit: 'Edit text', text: 'Add text', image: 'Add image', more: 'More', highlight: 'Highlight', whiteout: 'White box', draw: 'Draw', addPdf: 'Add another PDF',
     undo: 'Undo', redo: 'Redo', save: 'Download PDF', size: 'Size', bold: 'Bold', colour: 'Colour', width: 'Width', del: 'Delete',
-    page: 'Page', of: 'of', loading: 'Loading page…', working: 'Working…', pickImg: 'Choose image',
+    page: 'Page', of: 'of', loading: 'Loading pageâ€¦', working: 'Workingâ€¦', pickImg: 'Choose image',
     rotLock: 'Rotated pages cannot be edited. Rotate it back first.', saved: 'Saved', empty: 'No pages left.',
     limit: 'Browser mode supports up to 60 pages.', latin: 'Text supports English letters only.',
     hintText: 'Click where you want the text, then type.', hintImg: 'Choose an image, then click on the page to place it.',
@@ -36,15 +36,15 @@ const L = {
     blank: 'No text found on this page (it may be a scan). Use "Add text" instead.',
   },
   ur: {
-    s1: '1. صفحے پر کسی بھی متن پر کلک کریں', s2: '2. لکھ کر بدلیں', s3: '3. ڈاؤن لوڈ دبائیں',
-    edit: 'متن ایڈٹ', text: 'متن شامل کریں', image: 'تصویر شامل کریں', more: 'مزید', highlight: 'ہائی لائٹ', whiteout: 'سفید ڈبہ', draw: 'قلم', addPdf: 'ایک اور PDF شامل کریں',
-    undo: 'واپس', redo: 'دوبارہ', save: 'PDF ڈاؤن لوڈ', size: 'سائز', bold: 'موٹا', colour: 'رنگ', width: 'چوڑائی', del: 'حذف',
-    page: 'صفحہ', of: 'از', loading: 'صفحہ لوڈ ہو رہا ہے…', working: 'کام جاری ہے…', pickImg: 'تصویر منتخب کریں',
-    rotLock: 'گھمائے ہوئے صفحے پر ایڈٹ ممکن نہیں۔ پہلے واپس گھمائیں۔', saved: 'محفوظ ہو گئی', empty: 'کوئی صفحہ باقی نہیں۔',
-    limit: 'براؤزر موڈ میں زیادہ سے زیادہ 60 صفحات۔', latin: 'متن میں صرف انگریزی حروف چل سکتے ہیں۔',
-    hintText: 'جہاں متن چاہیے وہاں کلک کریں، پھر لکھیں۔', hintImg: 'تصویر منتخب کریں، پھر صفحے پر کلک کر کے رکھیں۔',
-    hintHl: 'ہائی لائٹ کرنے کے لیے متن پر ڈریگ کریں۔', hintWo: 'سفید رنگ سے ڈھانپنے کے لیے ڈریگ کریں۔', hintDraw: 'ماؤس یا انگلی سے ڈرا کریں۔',
-    blank: 'اس صفحے پر متن نہیں ملا (شاید اسکین ہے)۔ "متن شامل کریں" استعمال کریں۔',
+    s1: '1. ØµÙØ­Û’ Ù¾Ø± Ú©Ø³ÛŒ Ø¨Ú¾ÛŒ Ù…ØªÙ† Ù¾Ø± Ú©Ù„Ú© Ú©Ø±ÛŒÚº', s2: '2. Ù„Ú©Ú¾ Ú©Ø± Ø¨Ø¯Ù„ÛŒÚº', s3: '3. ÚˆØ§Ø¤Ù† Ù„ÙˆÚˆ Ø¯Ø¨Ø§Ø¦ÛŒÚº',
+    edit: 'Ù…ØªÙ† Ø§ÛŒÚˆÙ¹', text: 'Ù…ØªÙ† Ø´Ø§Ù…Ù„ Ú©Ø±ÛŒÚº', image: 'ØªØµÙˆÛŒØ± Ø´Ø§Ù…Ù„ Ú©Ø±ÛŒÚº', more: 'Ù…Ø²ÛŒØ¯', highlight: 'ÛØ§Ø¦ÛŒ Ù„Ø§Ø¦Ù¹', whiteout: 'Ø³ÙÛŒØ¯ ÚˆØ¨Û', draw: 'Ù‚Ù„Ù…', addPdf: 'Ø§ÛŒÚ© Ø§ÙˆØ± PDF Ø´Ø§Ù…Ù„ Ú©Ø±ÛŒÚº',
+    undo: 'ÙˆØ§Ù¾Ø³', redo: 'Ø¯ÙˆØ¨Ø§Ø±Û', save: 'PDF ÚˆØ§Ø¤Ù† Ù„ÙˆÚˆ', size: 'Ø³Ø§Ø¦Ø²', bold: 'Ù…ÙˆÙ¹Ø§', colour: 'Ø±Ù†Ú¯', width: 'Ú†ÙˆÚ‘Ø§Ø¦ÛŒ', del: 'Ø­Ø°Ù',
+    page: 'ØµÙØ­Û', of: 'Ø§Ø²', loading: 'ØµÙØ­Û Ù„ÙˆÚˆ ÛÙˆ Ø±ÛØ§ ÛÛ’â€¦', working: 'Ú©Ø§Ù… Ø¬Ø§Ø±ÛŒ ÛÛ’â€¦', pickImg: 'ØªØµÙˆÛŒØ± Ù…Ù†ØªØ®Ø¨ Ú©Ø±ÛŒÚº',
+    rotLock: 'Ú¯Ú¾Ù…Ø§Ø¦Û’ ÛÙˆØ¦Û’ ØµÙØ­Û’ Ù¾Ø± Ø§ÛŒÚˆÙ¹ Ù…Ù…Ú©Ù† Ù†ÛÛŒÚºÛ” Ù¾ÛÙ„Û’ ÙˆØ§Ù¾Ø³ Ú¯Ú¾Ù…Ø§Ø¦ÛŒÚºÛ”', saved: 'Ù…Ø­ÙÙˆØ¸ ÛÙˆ Ú¯Ø¦ÛŒ', empty: 'Ú©ÙˆØ¦ÛŒ ØµÙØ­Û Ø¨Ø§Ù‚ÛŒ Ù†ÛÛŒÚºÛ”',
+    limit: 'Ø¨Ø±Ø§Ø¤Ø²Ø± Ù…ÙˆÚˆ Ù…ÛŒÚº Ø²ÛŒØ§Ø¯Û Ø³Û’ Ø²ÛŒØ§Ø¯Û 60 ØµÙØ­Ø§ØªÛ”', latin: 'Ù…ØªÙ† Ù…ÛŒÚº ØµØ±Ù Ø§Ù†Ú¯Ø±ÛŒØ²ÛŒ Ø­Ø±ÙˆÙ Ú†Ù„ Ø³Ú©ØªÛ’ ÛÛŒÚºÛ”',
+    hintText: 'Ø¬ÛØ§Úº Ù…ØªÙ† Ú†Ø§ÛÛŒÛ’ ÙˆÛØ§Úº Ú©Ù„Ú© Ú©Ø±ÛŒÚºØŒ Ù¾Ú¾Ø± Ù„Ú©Ú¾ÛŒÚºÛ”', hintImg: 'ØªØµÙˆÛŒØ± Ù…Ù†ØªØ®Ø¨ Ú©Ø±ÛŒÚºØŒ Ù¾Ú¾Ø± ØµÙØ­Û’ Ù¾Ø± Ú©Ù„Ú© Ú©Ø± Ú©Û’ Ø±Ú©Ú¾ÛŒÚºÛ”',
+    hintHl: 'ÛØ§Ø¦ÛŒ Ù„Ø§Ø¦Ù¹ Ú©Ø±Ù†Û’ Ú©Û’ Ù„ÛŒÛ’ Ù…ØªÙ† Ù¾Ø± ÚˆØ±ÛŒÚ¯ Ú©Ø±ÛŒÚºÛ”', hintWo: 'Ø³ÙÛŒØ¯ Ø±Ù†Ú¯ Ø³Û’ ÚˆÚ¾Ø§Ù†Ù¾Ù†Û’ Ú©Û’ Ù„ÛŒÛ’ ÚˆØ±ÛŒÚ¯ Ú©Ø±ÛŒÚºÛ”', hintDraw: 'Ù…Ø§Ø¤Ø³ ÛŒØ§ Ø§Ù†Ú¯Ù„ÛŒ Ø³Û’ ÚˆØ±Ø§ Ú©Ø±ÛŒÚºÛ”',
+    blank: 'Ø§Ø³ ØµÙØ­Û’ Ù¾Ø± Ù…ØªÙ† Ù†ÛÛŒÚº Ù…Ù„Ø§ (Ø´Ø§ÛŒØ¯ Ø§Ø³Ú©ÛŒÙ† ÛÛ’)Û” "Ù…ØªÙ† Ø´Ø§Ù…Ù„ Ú©Ø±ÛŒÚº" Ø§Ø³ØªØ¹Ù…Ø§Ù„ Ú©Ø±ÛŒÚºÛ”',
   },
 } as const;
 
@@ -75,7 +75,7 @@ function TextBox(props: {
       style={{ left: `${item.x * 100}%`, top: `${item.y * 100}%`, pointerEvents: editable ? 'auto' : 'none' }}
       onPointerDown={(e) => e.stopPropagation()}
     >
-      {selected && <span className="we-handle" onPointerDown={onDrag} title="Move">✥</span>}
+      {selected && <span className="we-handle" onPointerDown={onDrag} title="Move">âœ¥</span>}
       <div
         ref={ref} data-wid={item.id} className="we-text"
         contentEditable={editable} suppressContentEditableWarning spellCheck={false}
@@ -442,23 +442,23 @@ export function PdfEditor({ files, locale }: { files: File[]; locale: Locale }) 
         <button type="button" className="we-big" data-active={tool === 'edit'} onClick={() => { setTool('edit'); setErr(''); }}><b>Aa</b>{T.edit}</button>
         <button type="button" className="we-big" data-active={tool === 'text'} onClick={() => { setTool('text'); setErr(''); }}><b>T</b>{T.text}</button>
         <label className="we-big" data-active={tool === 'image'} style={{ cursor: 'pointer' }}>
-          <b>▣</b>{T.image}
+          <b>â–£</b>{T.image}
           <input type="file" accept="image/*" className="sr-only" onChange={(e) => { pickImg(e.target.files?.[0]); e.target.value = ''; }} />
         </label>
-        <button type="button" className="we-small" onClick={() => setMore(!more)} aria-expanded={more}>{T.more} {more ? '▴' : '▾'}</button>
+        <button type="button" className="we-small" onClick={() => setMore(!more)} aria-expanded={more}>{T.more} {more ? 'â–´' : 'â–¾'}</button>
         <span className="grow" />
-        <button type="button" className="we-small" onClick={undo} disabled={!canUndo} title={T.undo}>↶</button>
-        <button type="button" className="we-small" onClick={redo} disabled={!canRedo} title={T.redo}>↷</button>
-        <button type="button" className="btn" style={{ minHeight: 46 }} onClick={save} disabled={busy || !pages.length}>{busy ? T.working : `⬇ ${T.save}`}</button>
+        <button type="button" className="we-small" onClick={undo} disabled={!canUndo} title={T.undo}>â†¶</button>
+        <button type="button" className="we-small" onClick={redo} disabled={!canRedo} title={T.redo}>â†·</button>
+        <button type="button" className="btn" style={{ minHeight: 46 }} onClick={save} disabled={busy || !pages.length}>{busy ? T.working : `â¬‡ ${T.save}`}</button>
       </div>
 
       {more && (
         <div className="we-more">
-          <button type="button" className="chip" data-active={tool === 'highlight'} onClick={() => setTool('highlight')}>▮ {T.highlight}</button>
-          <button type="button" className="chip" data-active={tool === 'whiteout'} onClick={() => setTool('whiteout')}>▭ {T.whiteout}</button>
-          <button type="button" className="chip" data-active={tool === 'draw'} onClick={() => setTool('draw')}>✎ {T.draw}</button>
+          <button type="button" className="chip" data-active={tool === 'highlight'} onClick={() => setTool('highlight')}>â–® {T.highlight}</button>
+          <button type="button" className="chip" data-active={tool === 'whiteout'} onClick={() => setTool('whiteout')}>â–­ {T.whiteout}</button>
+          <button type="button" className="chip" data-active={tool === 'draw'} onClick={() => setTool('draw')}>âœŽ {T.draw}</button>
           <label className="chip" style={{ display: 'inline-flex', alignItems: 'center', cursor: 'pointer' }}>
-            ＋ {T.addPdf}
+            ï¼‹ {T.addPdf}
             <input type="file" accept="application/pdf" multiple className="sr-only" onChange={(e) => { addFiles(Array.from(e.target.files ?? [])); e.target.value = ''; }} />
           </label>
         </div>
@@ -469,7 +469,7 @@ export function PdfEditor({ files, locale }: { files: File[]; locale: Locale }) 
           {showText && (
             <>
               <span className="we-step">
-                <button type="button" onClick={() => setSize(sizeVal - 1)} aria-label="Smaller">A−</button>
+                <button type="button" onClick={() => setSize(sizeVal - 1)} aria-label="Smaller">Aâˆ’</button>
                 <span className="mono">{sizeVal}</span>
                 <button type="button" onClick={() => setSize(sizeVal + 1)} aria-label="Bigger">A+</button>
               </span>
@@ -486,7 +486,7 @@ export function PdfEditor({ files, locale }: { files: File[]; locale: Locale }) 
               <label>{T.width} <select className="select" style={{ height: '2.3rem' }} value={dw} onChange={(e) => setDw(Number(e.target.value))}><option value={1}>1</option><option value={2}>2</option><option value={4}>4</option><option value={8}>8</option></select></label>
             </>
           )}
-          {selItem && <button type="button" className="chip" onClick={removeSel}>🗑 {T.del}</button>}
+          {selItem && <button type="button" className="chip" onClick={removeSel}>ðŸ—‘ {T.del}</button>}
           {hint && <span className="muted" style={{ fontSize: '0.85rem' }}>{hint}</span>}
         </div>
       )}
@@ -509,10 +509,10 @@ export function PdfEditor({ files, locale }: { files: File[]; locale: Locale }) 
               <div className="we-phead">
                 <span>{T.page} {i + 1} {T.of} {pages.length}</span>
                 <span className="we-pops">
-                  <button type="button" aria-label="Move up" onClick={() => movePage(i, -1)} disabled={i === 0}>↑</button>
-                  <button type="button" aria-label="Move down" onClick={() => movePage(i, 1)} disabled={i === pages.length - 1}>↓</button>
-                  <button type="button" aria-label="Rotate" onClick={() => rotate(p)} disabled={items.some((m) => m.page === p.id)}>⟳</button>
-                  <button type="button" aria-label="Delete page" onClick={() => delPage(p)}>✕</button>
+                  <button type="button" aria-label="Move up" onClick={() => movePage(i, -1)} disabled={i === 0}>â†‘</button>
+                  <button type="button" aria-label="Move down" onClick={() => movePage(i, 1)} disabled={i === pages.length - 1}>â†“</button>
+                  <button type="button" aria-label="Rotate" onClick={() => rotate(p)} disabled={items.some((m) => m.page === p.id)}>âŸ³</button>
+                  <button type="button" aria-label="Delete page" onClick={() => delPage(p)}>âœ•</button>
                 </span>
               </div>
 

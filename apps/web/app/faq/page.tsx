@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+﻿import type { Metadata } from 'next';
 import { StaticPage } from '../../components/StaticPage';
 import { JsonLd } from '../../components/JsonLd';
 import { COMMON_FAQ, HOME, faqSchema, type Faq } from '../../lib/site';

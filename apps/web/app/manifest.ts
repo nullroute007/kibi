@@ -1,8 +1,8 @@
-import type { MetadataRoute } from 'next';
+﻿import type { MetadataRoute } from 'next';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'KIBI – Exact KB Image & PDF Tools',
+    name: 'KIBI â€“ Exact KB Image & PDF Tools',
     short_name: 'KIBI',
     description: 'Compress, resize and edit images and PDFs to the exact size you need. Private, in your browser.',
     start_url: '/',

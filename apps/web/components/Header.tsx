@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 import { useEffect, useRef, useState } from 'react';
 import { Logo } from './Logo';
 import { HDR, MEGA, type Locale, type Mode } from '../lib/tools';
@@ -47,9 +47,9 @@ export function Header({ mode, onSelect, locale, onLocale }: Props) {
       <button type="button" className="ctl" onClick={() => onLocale(locale === 'en' ? 'ur' : 'en')} aria-label="Switch language">
         <span style={{ opacity: locale === 'en' ? 1 : 0.45 }}>EN</span>
         <span style={{ opacity: 0.35 }}>/</span>
-        <span style={{ opacity: locale === 'ur' ? 1 : 0.45 }}>اردو</span>
+        <span style={{ opacity: locale === 'ur' ? 1 : 0.45 }}>Ø§Ø±Ø¯Ùˆ</span>
       </button>
-      <button type="button" className="ctl" onClick={toggle} aria-label="Light or dark mode">{theme === 'light' ? '☀ Light' : '☾ Dark'}</button>
+      <button type="button" className="ctl" onClick={toggle} aria-label="Light or dark mode">{theme === 'light' ? 'â˜€ Light' : 'â˜¾ Dark'}</button>
     </>
   );
 
@@ -66,13 +66,13 @@ export function Header({ mode, onSelect, locale, onLocale }: Props) {
             <button key={it.key} type="button" className="nav-item" data-active={active(it.mode)} onClick={() => pick(it.mode)}>{H[it.key]}</button>
           ))}
           <button type="button" className="nav-item" data-active={mega} aria-haspopup="true" aria-expanded={mega} onClick={() => setMega(!mega)}>
-            {H.more} <span aria-hidden="true" className="caret" data-open={mega}>▾</span>
+            {H.more} <span aria-hidden="true" className="caret" data-open={mega}>â–¾</span>
           </button>
         </nav>
 
         <div className="hdr-right">
           <span className="ctl-wrap">{controls}</span>
-          <button type="button" className="ctl mob" aria-label="Menu" aria-expanded={mobile} onClick={() => setMobile(!mobile)}>{mobile ? '✕' : '☰'}</button>
+          <button type="button" className="ctl mob" aria-label="Menu" aria-expanded={mobile} onClick={() => setMobile(!mobile)}>{mobile ? 'âœ•' : 'â˜°'}</button>
         </div>
       </div>
 

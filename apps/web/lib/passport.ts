@@ -1,23 +1,23 @@
-import { mkCanvas } from './engine';
+﻿import { mkCanvas } from './engine';
 import { replaceBackgroundSmart } from './background';
 
 export interface PassDoc { id: string; label: string; wpx: number; hpx: number; maxKB: number }
 
 // 300 dpi pixel sizes. Starter values: confirm each against the official requirements.
 export const DOCS: PassDoc[] = [
-  { id: 'pk', label: 'Pakistan passport (35×45 mm)', wpx: 413, hpx: 531, maxKB: 200 },
+  { id: 'pk', label: 'Pakistan passport (35Ã—45 mm)', wpx: 413, hpx: 531, maxKB: 200 },
   { id: 'cnic', label: 'CNIC / NADRA (starter)', wpx: 300, hpx: 400, maxKB: 100 },
   { id: 'ppsc', label: 'PPSC form photo (starter values)', wpx: 413, hpx: 531, maxKB: 100 },
   { id: 'fpsc', label: 'FPSC form photo (starter values)', wpx: 413, hpx: 531, maxKB: 100 },
   { id: 'nts', label: 'NTS form photo (starter values)', wpx: 413, hpx: 531, maxKB: 100 },
   { id: 'nadra', label: 'NADRA photo (starter values)', wpx: 413, hpx: 531, maxKB: 100 },
-  { id: 'uk', label: 'UK passport (35×45 mm)', wpx: 413, hpx: 531, maxKB: 200 },
-  { id: 'schengen', label: 'Schengen visa (35×45 mm)', wpx: 413, hpx: 531, maxKB: 200 },
-  { id: 'us', label: 'US visa / passport (2×2 in)', wpx: 600, hpx: 600, maxKB: 240 },
-  { id: 'india', label: 'India passport (2×2 in)', wpx: 600, hpx: 600, maxKB: 200 },
-  { id: 'canada', label: 'Canada passport (50×70 mm)', wpx: 591, hpx: 827, maxKB: 250 },
-  { id: 'china', label: 'China visa (33×48 mm)', wpx: 390, hpx: 567, maxKB: 200 },
-  { id: 'au', label: 'Australia passport (35×45 mm)', wpx: 413, hpx: 531, maxKB: 200 },
+  { id: 'uk', label: 'UK passport (35Ã—45 mm)', wpx: 413, hpx: 531, maxKB: 200 },
+  { id: 'schengen', label: 'Schengen visa (35Ã—45 mm)', wpx: 413, hpx: 531, maxKB: 200 },
+  { id: 'us', label: 'US visa / passport (2Ã—2 in)', wpx: 600, hpx: 600, maxKB: 240 },
+  { id: 'india', label: 'India passport (2Ã—2 in)', wpx: 600, hpx: 600, maxKB: 200 },
+  { id: 'canada', label: 'Canada passport (50Ã—70 mm)', wpx: 591, hpx: 827, maxKB: 250 },
+  { id: 'china', label: 'China visa (33Ã—48 mm)', wpx: 390, hpx: 567, maxKB: 200 },
+  { id: 'au', label: 'Australia passport (35Ã—45 mm)', wpx: 413, hpx: 531, maxKB: 200 },
 ];
 
 export const BG_COLORS = { white: '#FFFFFF', blue: '#3A6FC4', grey: '#E4E4E4' } as const;
@@ -63,7 +63,7 @@ export async function makeSheet(photo: Blob, doc: PassDoc): Promise<Blob> {
     return { sw, sh, cols, rows, n: cols * rows };
   }).sort((a, b) => b.n - a.n);
   const best = options[0];
-  if (best.n < 1) throw new Error('This photo is larger than a 4×6 inch sheet.');
+  if (best.n < 1) throw new Error('This photo is larger than a 4Ã—6 inch sheet.');
   const c = mkCanvas(best.sw, best.sh);
   const ctx = c.getContext('2d')!;
   ctx.fillStyle = '#ffffff';

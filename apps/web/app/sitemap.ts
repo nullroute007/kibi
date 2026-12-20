@@ -1,4 +1,4 @@
-import type { MetadataRoute } from 'next';
+﻿import type { MetadataRoute } from 'next';
 import { ALL_PAGES, SITE_URL } from '../lib/site';
 
 export default function sitemap(): MetadataRoute.Sitemap {

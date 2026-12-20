@@ -1,4 +1,4 @@
-import { Workspace } from '../components/Workspace';
+﻿import { Workspace } from '../components/Workspace';
 import { SeoContent } from '../components/SeoContent';
 import { JsonLd } from '../components/JsonLd';
 import { HOME, COMMON_FAQ, appSchema, faqSchema } from '../lib/site';

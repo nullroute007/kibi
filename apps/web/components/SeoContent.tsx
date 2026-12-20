@@ -1,4 +1,4 @@
-import Link from 'next/link';
+﻿import Link from 'next/link';
 import { ALL_PAGES, COMMON_FAQ, type SeoPage } from '../lib/site';
 
 export function SeoContent({ page }: { page: SeoPage }) {

@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
+﻿/* eslint-disable @typescript-eslint/no-explicit-any */
 export interface PdfOpts {
   tolerance: number;
   onAttempt?: (size: number, n: number) => void;

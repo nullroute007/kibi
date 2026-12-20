@@ -1,4 +1,4 @@
-export function Odometer({ value }: { value: number }) {
+﻿export function Odometer({ value }: { value: number }) {
   const digits = String(Math.max(0, Math.round(value))).split('').map(Number);
   return (
     <span className="odo" dir="ltr" aria-label={String(Math.round(value))}>
