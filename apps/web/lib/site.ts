@@ -1,9 +1,9 @@
-import type { Mode } from './tools';
+﻿import type { Mode } from './tools';
 import { EXTRA_PAGES } from './extra';
 
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://kibipdfcompresser.vercel.app';
 export const SITE_NAME = 'KIBI';
-export const CONTACT_EMAIL = 'your-email@example.com'; // TODO: put your real email here
+export const CONTACT_EMAIL = 'nullrout00@gmail.com'; // TODO: put your real email here
 export const UPDATED = 'December 2026';
 
 export interface Faq { q: string; a: string }
@@ -25,7 +25,7 @@ const KB_IMG = [20, 50, 100, 200, 500];
 const KB_PDF = [100, 200, 500];
 
 const PAGES: SeoPage[] = [
-  mk('compress-image', 'Compress Image Online – Exact KB Size', 'Compress Image Online',
+  mk('compress-image', 'Compress Image Online â€“ Exact KB Size', 'Compress Image Online',
     'Compress JPG, PNG and WebP to an exact size like 20, 50, 100 or 200 KB. Free, private, no upload. Photo ka size kam karein.',
     'Type the size you need and KIBI shrinks your photo to fit, keeping the best quality that stays under the limit. Everything happens in your browser, so your photos never leave your device.',
     { tool: 'compress' },
@@ -35,9 +35,9 @@ const PAGES: SeoPage[] = [
     `Reduce any JPG, PNG or WebP photo to ${n} KB or less in seconds. Free, private and exact. Form photo ${n}kb ke liye.`,
     `Forms and portals often ask for a photo under ${n} KB. Drop your picture, keep ${n} KB selected and download a file that fits.`,
     { tool: 'compress' },
-    [{ q: `Will my photo be exactly ${n} KB?`, a: `The result is at or just below ${n} KB (within 1–5% by default). If a size is impossible without heavy damage, KIBI says so and shows the smallest result.` }],
+    [{ q: `Will my photo be exactly ${n} KB?`, a: `The result is at or just below ${n} KB (within 1â€“5% by default). If a size is impossible without heavy damage, KIBI says so and shows the smallest result.` }],
     [`compress image to ${n}kb`, `reduce photo to ${n}kb`, `${n}kb photo`, `image ${n}kb online`, `photo ${n} kb form`], n)),
-  mk('compress-pdf', 'Compress PDF Online – Exact KB Size', 'Compress PDF Online',
+  mk('compress-pdf', 'Compress PDF Online â€“ Exact KB Size', 'Compress PDF Online',
     'Shrink a PDF to the exact size a portal asks for, like 100, 200 or 500 KB. Free and private. PDF ka size kam karein.',
     'KIBI rebuilds your PDF page by page and searches for the best quality under your size limit. Your file stays in your browser.',
     { tool: 'pdf', sub: 'compress' },
@@ -49,20 +49,20 @@ const PAGES: SeoPage[] = [
     { tool: 'pdf', sub: 'compress' },
     [{ q: `How do I reduce a PDF to ${n} KB?`, a: `Drop the PDF, set the target to ${n} KB and press Compress. KIBI lowers image quality and resolution step by step until it fits.` }],
     [`compress pdf to ${n}kb`, `pdf ${n}kb`, `reduce pdf to ${n} kb`, `pdf ${n}kb online free`], n)),
-  mk('resize-image', 'Resize Image Online – 1200×630, 1080×1080 and More', 'Resize Image Online',
+  mk('resize-image', 'Resize Image Online â€“ 1200Ã—630, 1080Ã—1080 and More', 'Resize Image Online',
     'Resize photos to Instagram, Facebook, YouTube, WhatsApp or any custom pixel size. Free and private.',
-    'Pick a ready-made size such as 1080×1080, 1200×630 or 1280×720, or type your own width and height. Choose Fill to crop or Fit to keep the whole photo.',
+    'Pick a ready-made size such as 1080Ã—1080, 1200Ã—630 or 1280Ã—720, or type your own width and height. Choose Fill to crop or Fit to keep the whole photo.',
     { tool: 'resize' },
     [{ q: 'What is the difference between Fill and Fit?', a: 'Fill crops the photo so it covers the whole frame. Fit keeps the whole photo and adds white bars.' }],
     ['resize image', 'resize image online', 'resize photo', 'image resizer', '1200x630', '1080x1080 image size']),
-  mk('crop-image', 'Crop Image Online – Square, 4:3, 16:9', 'Crop Image Online',
+  mk('crop-image', 'Crop Image Online â€“ Square, 4:3, 16:9', 'Crop Image Online',
     'Crop photos to square, 4:3, 3:4, 16:9 and more, or to an exact pixel size. Free and private.',
-    'Choose a shape and KIBI crops from the centre. You can also crop to an exact size such as 1080×1080.',
+    'Choose a shape and KIBI crops from the centre. You can also crop to an exact size such as 1080Ã—1080.',
     { tool: 'crop', sub: '1:1' },
     [{ q: 'Can I crop to an exact size?', a: 'Yes. Pick a preset size or type width and height and KIBI crops and resizes in one step.' }],
     ['crop image', 'crop image online', 'crop photo', 'square crop']),
-  mk('passport-photo-maker', 'Passport Photo Maker – Size, Background and Print Sheet', 'Passport Photo Maker',
-    'Make passport and visa photos with the right size, a clean background and a 4×6 print sheet. Free and private.',
+  mk('passport-photo-maker', 'Passport Photo Maker â€“ Size, Background and Print Sheet', 'Passport Photo Maker',
+    'Make passport and visa photos with the right size, a clean background and a 4Ã—6 print sheet. Free and private.',
     'Drag the photo, align the head between the guide lines, choose the country and background, and download a photo under your KB limit.',
     { tool: 'passport' },
     [{ q: 'Are the sizes official?', a: 'The sizes are common starter values. Always confirm the requirements of your embassy or portal before submitting.' }],
@@ -79,7 +79,7 @@ const PAGES: SeoPage[] = [
     { tool: 'bg', sub: 'white' },
     [{ q: 'Does it work on any photo?', a: 'It works best on photos of people. Check hair edges after processing and adjust the tolerance if you use Plain background.' }],
     ['change photo background', 'white background photo', 'blue background photo', 'passport photo background']),
-  mk('remove-image-background', 'Remove Image Background – Transparent PNG', 'Remove Image Background',
+  mk('remove-image-background', 'Remove Image Background â€“ Transparent PNG', 'Remove Image Background',
     'Remove the background from a photo and download a transparent PNG. Free and private.',
     'Choose Remove and KIBI creates a transparent PNG. Person photos give the best result.',
     { tool: 'bg', sub: 'remove' },
@@ -91,19 +91,19 @@ const PAGES: SeoPage[] = [
     { tool: 'enhance', sub: '3840' },
     [{ q: 'Is this AI upscaling?', a: 'No. It is high-quality resampling with sharpening, which makes images larger and crisper but cannot recover lost detail.' }],
     ['upscale image', 'image to 4k', 'increase image resolution', 'hd image converter']),
-  mk('image-to-pdf', 'Images to PDF – Combine Photos into One PDF', 'Images to PDF',
+  mk('image-to-pdf', 'Images to PDF â€“ Combine Photos into One PDF', 'Images to PDF',
     'Combine JPG and PNG images into one PDF under the size you need. Free and private.',
     'Drop several images, set a size limit, and KIBI builds a single PDF page by page.',
     { tool: 'pdf', sub: 'images' },
     [{ q: 'Can I limit the PDF size?', a: 'Yes. Type a target such as 200 KB and KIBI lowers quality until the PDF fits.' }],
     ['image to pdf', 'jpg to pdf', 'photos to pdf', 'multiple images to one pdf']),
-  mk('edit-pdf-online', 'Edit PDF Online – Change Text, Add Images and Signature', 'Edit PDF Online',
+  mk('edit-pdf-online', 'Edit PDF Online â€“ Change Text, Add Images and Signature', 'Edit PDF Online',
     'Edit PDF text in your browser: click any text to change it, add text, images and signatures. Free and private.',
     'All pages are shown one below another. Click a line of text, type, and download. No signup and no upload.',
     { tool: 'pdf', sub: 'edit' },
     [{ q: 'Can I edit scanned PDFs?', a: 'Scanned pages are pictures, so there is no text to click. Use Add text to write on top of them.' }],
     ['edit pdf', 'edit pdf online', 'pdf editor', 'change text in pdf', 'sign pdf']),
-  mk('icns-to-jpg', 'ICNS to JPG Converter – Also ICO to JPG', 'ICNS to JPG Converter',
+  mk('icns-to-jpg', 'ICNS to JPG Converter â€“ Also ICO to JPG', 'ICNS to JPG Converter',
     'Convert Mac ICNS and Windows ICO icon files to JPG in your browser. Free and private.',
     'KIBI opens the icon file, takes the largest image inside and saves it as a normal JPG.',
     { tool: 'convert', sub: 'icns' },
@@ -115,7 +115,7 @@ const PAGES: SeoPage[] = [
     { tool: 'convert', sub: 'jpeg' },
     [{ q: 'Which format is smallest?', a: 'WebP is usually smallest, JPG is the most compatible and PNG keeps transparency.' }],
     ['convert to jpg', 'png to jpg', 'webp to jpg', 'image converter']),
-  mk('batch-image-compressor', 'Batch Image Compressor – Many Images to ZIP', 'Batch Image Compressor',
+  mk('batch-image-compressor', 'Batch Image Compressor â€“ Many Images to ZIP', 'Batch Image Compressor',
     'Compress up to 20 images at once to the same KB size and download everything as one ZIP.',
     'Select many photos, choose a size like 100 KB, and KIBI compresses them one by one inside your browser, then packs them into a ZIP file.',
     { tool: 'batch' },
@@ -138,7 +138,7 @@ export const ALL_PAGES: SeoPage[] = [...PAGES, ...EXTRA_PAGES];
 
 export const appSchema = (p: SeoPage) => ({
   '@context': 'https://schema.org', '@type': 'WebApplication',
-  name: p.slug ? `KIBI – ${p.h1}` : 'KIBI',
+  name: p.slug ? `KIBI â€“ ${p.h1}` : 'KIBI',
   url: `${SITE_URL}${p.slug ? '/' + p.slug : ''}`,
   description: p.description, applicationCategory: 'MultimediaApplication',
   operatingSystem: 'Any (web browser)', browserRequirements: 'Requires JavaScript',

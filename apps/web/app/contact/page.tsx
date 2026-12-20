@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+﻿import type { Metadata } from 'next';
 import { StaticPage } from '../../components/StaticPage';
 import { CONTACT_EMAIL } from '../../lib/site';
 
