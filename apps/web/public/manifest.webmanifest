@@ -1,0 +1,10 @@
+{
+  "name": "KIBI — Exact KB File & PDF Compressor",
+  "short_name": "KIBI",
+  "description": "Shrink any image or PDF to an exact target KB size inside your browser.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0A192F",
+  "theme_color": "#0A192F",
+  "icons": []
+}
