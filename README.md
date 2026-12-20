@@ -7,10 +7,10 @@
 **100% Client-Side, Zero-Upload Media Compression & Govt Form Photo Engine**
 
 <p>
-  <img src="https://shields.io" alt="Next.js" />
-  <img src="https://shields.io" alt="TypeScript" />
-  <img src="https://shields.io" alt="Privacy" />
-  <img src="https://shields.io" alt="MIT License" />
+  <img src="assets/seo/badge-next.svg" alt="Next.js" />
+  <img src="assets/seo/badge-ts.svg" alt="TypeScript" />
+  <img src="assets/seo/badge-privacy.svg" alt="Privacy" />
+  <img src="assets/seo/badge-mit.svg" alt="MIT License" />
 </p>
 
 </div>
@@ -47,5 +47,19 @@ kibi/
 ├── packages/
 │   └── presets/        # Shared govt/exam dimension & KB validation schemas
 └── assets/
-    └── seo/            # Open Graph & README showcase banner
+    └── seo/            # Open Graph banner & local SVG badges
 ```
+
+---
+
+## Local Development
+
+```bash
+# Install monorepo dependencies
+npm install
+
+# Start Next.js development server
+npm run dev
+```
+
+Open `http://localhost:3000` in your browser.
