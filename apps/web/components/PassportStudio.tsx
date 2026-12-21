@@ -1,7 +1,9 @@
 'use client';
 import { useRef, useState } from 'react';
-import { clampOff, layout, type PassDoc, type StudioState } from '../lib/passport';
+import { BG_COLORS, clampOff, layout, type PassDoc, type StudioState } from '../lib/passport';
 import type { Dict } from '../lib/i18n';
+
+const PALETTE = ['#FFFFFF', '#F5F0E6', '#E4E4E4', '#BFD9F2', '#3A6FC4', '#0A192F', '#C62828', '#000000'];
 
 interface Props {
   url: string | null;
@@ -20,6 +22,7 @@ export function PassportStudio({ url, docs, doc, onDoc, st, onSt, t }: Props) {
   const aspect = doc.wpx / doc.hpx;
   const l = dims ? layout(dims.w, dims.h, aspect, st.zoom) : null;
   const off = l ? clampOff(st.ox, st.oy, l) : { ox: 0, oy: 0 };
+  const cur = st.bg === 'keep' ? '' : st.bg === 'custom' ? (st.color || '#FFFFFF') : BG_COLORS[st.bg];
 
   const setZoom = (z: number) => {
     if (!dims) return onSt({ ...st, zoom: z });
@@ -63,7 +66,6 @@ export function PassportStudio({ url, docs, doc, onDoc, st, onSt, t }: Props) {
           <img src={url} alt="" draggable={false} style={{ opacity: 0 }} onLoad={(e) => setDims({ w: e.currentTarget.naturalWidth, h: e.currentTarget.naturalHeight })} />
         )}
         {url && l && (
-          // hidden probe keeps natural size available after layout
           // eslint-disable-next-line @next/next/no-img-element
           <img src={url} alt="" style={{ display: 'none' }} onLoad={(e) => setDims({ w: e.currentTarget.naturalWidth, h: e.currentTarget.naturalHeight })} />
         )}
@@ -87,11 +89,14 @@ export function PassportStudio({ url, docs, doc, onDoc, st, onSt, t }: Props) {
         <div>
           <span className="muted">{t.bgLabel}</span>
           <div className="chips" style={{ marginTop: '0.4rem' }}>
-            {([['keep', t.bgKeep, ''], ['white', t.bgWhite, '#FFFFFF'], ['blue', t.bgBlue, '#3A6FC4'], ['grey', t.bgGrey, '#E4E4E4']] as const).map(([k, label, c]) => (
-              <button key={k} type="button" className="chip" data-active={st.bg === k} onClick={() => onSt({ ...st, bg: k })}>
-                {c && <span className="swatch" style={{ background: c }} />}{label}
+            <button type="button" className="chip" data-active={st.bg === 'keep'} onClick={() => onSt({ ...st, bg: 'keep' })}>{t.bgKeep}</button>
+            {PALETTE.map((c) => (
+              <button key={c} type="button" className="chip" aria-label={c} data-active={cur.toLowerCase() === c.toLowerCase()}
+                onClick={() => onSt({ ...st, bg: 'custom', color: c })}>
+                <span className="swatch" style={{ background: c }} />
               </button>
             ))}
+            <input type="color" aria-label="Custom colour" value={cur || '#ffffff'} onChange={(e) => onSt({ ...st, bg: 'custom', color: e.target.value })} />
           </div>
         </div>
         {st.bg !== 'keep' && (

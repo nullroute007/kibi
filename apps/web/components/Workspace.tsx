@@ -491,7 +491,13 @@ export function Workspace({ initialMode, initialKB, heading, children }: { initi
                   {([['white', t.bgWhite], ['blue', t.bgBlue], ['custom', t.bgCustom], ['remove', t.bgRemove]] as const).map(([k, label]) => (
                     <button key={k} type="button" className="chip" data-active={bgChoice === k} onClick={() => setBgChoice(k)}>{label}</button>
                   ))}
-                  {bgChoice === 'custom' && <input type="color" aria-label={t.bgCustom} value={customColor} onChange={(e) => setCustomColor(e.target.value)} />}
+                  </div>
+                <p className="opt-title" style={{ marginTop: '0.9rem' }}>{locale === 'ur' ? 'کوئی بھی رنگ' : 'Any colour'}</p>
+                <div className="chips">
+                  {['#FFFFFF', '#F5F0E6', '#E4E4E4', '#BFD9F2', '#3A6FC4', '#0A192F', '#C62828', '#F2C94C', '#000000'].map((c) => (
+                    <button key={c} type="button" className="chip" aria-label={c} data-active={bgChoice === 'custom' && customColor.toLowerCase() === c.toLowerCase()} onClick={() => { setBgChoice('custom'); setCustomColor(c); }}><span className="swatch" style={{ background: c }} /></button>
+                  ))}
+                  <input type="color" aria-label={t.bgCustom} value={customColor} onChange={(e) => { setBgChoice('custom'); setCustomColor(e.target.value); }} />
                 </div>
                 <label className="muted" style={{ display: 'grid', gap: '0.3rem', marginTop: '0.8rem', fontSize: '0.8rem' }}>{t.bgTol}
                   <input type="range" min={10} max={120} value={bgTol} onChange={(e) => setBgTol(Number(e.target.value))} />

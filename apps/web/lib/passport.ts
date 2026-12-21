@@ -24,7 +24,8 @@ export const BG_COLORS = { white: '#FFFFFF', blue: '#3A6FC4', grey: '#E4E4E4' } 
 
 export interface StudioState {
   zoom: number; ox: number; oy: number;
-  bg: 'keep' | 'white' | 'blue' | 'grey';
+  bg: 'keep' | 'white' | 'blue' | 'grey' | 'custom';
+  color?: string;
   tol: number;
 }
 
@@ -50,7 +51,7 @@ export async function renderPassport(bmp: ImageBitmap, doc: PassDoc, st: StudioS
   const { ox, oy } = clampOff(st.ox, st.oy, l);
   const w = l.wf * W, h = l.hf * H;
   ctx.drawImage(bmp, W / 2 + ox * W - w / 2, H / 2 + oy * H - h / 2, w, h);
-  if (st.bg !== 'keep') await replaceBackgroundSmart(c, { color: BG_COLORS[st.bg], tolerance: st.tol, method: 'auto' });
+  if (st.bg !== 'keep') await replaceBackgroundSmart(c, { color: st.bg === 'custom' ? (st.color || '#FFFFFF') : BG_COLORS[st.bg], tolerance: st.tol, method: 'auto' });
   return c;
 }
 
